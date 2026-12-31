@@ -292,7 +292,7 @@ priv fn load_live_startup_settings(
         if !present {
             let catalog = discover_catalog_models_in(hex_models_dir, blood_hex_home, model_path)
             for m in catalog {
-                if m.family is .Parakeet || m.family is .Cohere {
+                if m.family is .Parakeet || m.family is .Cohere || m.family is .TinyAsr {
                     model_path = m.path.clone()
                     present = true
                     if m.family is .Parakeet { break }

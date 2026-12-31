@@ -88,6 +88,8 @@ priv fn cleanup_numbers_only(transcript: str) -> bool {
 /// True when a GGUF/GGML model filename is confirmed English-only (never assumes every
 /// Parakeet/Whisper/Cohere/Qwen model is English-only).
 priv fn model_is_english_only(name_or_path: str) -> bool {
+    // Pack names list their languages (`tinyasr-en-es-it-pt`), so `-en-` does not mean English-only.
+    if is_tinyasr_file(name_or_path) { return false }
     let low = std.text.lower(path_basename(name_or_path))
     if low.contains("parakeet-unified-en") || low.contains("parakeet-tdt-0.6b-v2")
         || low.contains("nemotron-speech-streaming-en")

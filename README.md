@@ -32,6 +32,14 @@ In **Appearance** (⌘2), choose **Standard** for neutral keys or **Blood** for 
 
 Open **Meetings…** in the menu bar to record a call and search the transcript locally on your Mac. See [docs/MEETINGS.md](docs/MEETINGS.md) for call detection, retention, exports, and recovery.
 
+## TinyASR (this fork, macOS)
+
+This fork adds Telegram's [TinyASR](https://github.com/dkaraush/tinyasr) as a second speech engine: 31–37 MB language packs that run on the CPU, with live words. Pick one in **General → Speech model**, then choose its language below. Each pack needs one language at a time; there is no automatic detection.
+
+The picker offers eight packs (English/Spanish/Italian/Portuguese, English/Russian/Ukrainian, French/German, Indonesian/Malay, Chinese, Japanese, Korean, Vietnamese). For any [other pack](https://huggingface.co/TelegramMessenger/TinyASR/tree/main/models), put its `.tzf.gz` file in `~/Library/Application Support/hex/models`.
+
+Building needs Rust: `scripts/bootstrap.sh` runs `scripts/build-tinyasr.sh`, which builds a pinned TinyASR commit.
+
 ## Live Words can use a different model from the final paste
 
 Parakeet alone is enough. To try both, download **Cohere Transcribe 2.0**, select it in **General → Speech model**, and turn on **Appearance → Live Words**.
